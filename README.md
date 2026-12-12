@@ -79,7 +79,7 @@ python UU-Mamba/uumamba/nnunetv2/dataset_conversion/compute_base_probs.py --labe
 # train with the logit-adjusted loss
 nnUNetv2_train 000 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA
 
-# pseudo-labels: predict → post-process → QC → select  (see script/run.sh)
+# pseudo-labels: predict → post-process → QC → select  
 # then fine-tune on labelled + selected pseudo-labels
 nnUNetv2_train 305 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA -pretrained_weights <checkpoint_best.pth>
 
