@@ -1,0 +1,78 @@
+# =====================================================================
+# Allowlist .gitignore for the CARE2026 repo.
+# Everything is ignored by default; only the source code listed below
+# is tracked. Data, model weights, logs, the Docker tarball and the
+# vendored upstream `mamba/` clones stay out of the repository.
+# =====================================================================
+
+# --- ignore everything at the top level ---
+/*
+
+# --- top-level files to keep ---
+!/.gitignore
+!/README.md
+!/LICENSE
+!/care-uumamba.yml
+
+# --- pipeline scripts (Slurm) ---
+!/script/
+/script/*
+!/script/run.sh
+!/script/0*.sh
+!/script/qualitative_segmentation_comparison.png
+
+# --- UU-Mamba: only the code folders ---
+!/UU-Mamba/
+/UU-Mamba/*
+!/UU-Mamba/uumamba/
+!/UU-Mamba/pseudo/
+!/UU-Mamba/evaluation/
+!/UU-Mamba/visualize/
+!/UU-Mamba/figures/
+
+# upstream demo GIFs from the original UU-Mamba release
+/UU-Mamba/visualize/*.gif
+
+# =====================================================================
+# Global exclusions (apply inside the kept folders as well)
+# =====================================================================
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+*.so
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
+~$*
+
+# Slurm logs
+*.out
+*.err
+*.log
+
+# Medical images, predictions and model weights
+*.nii
+*.nii.gz
+*.mha
+*.nrrd
+*.npy
+*.npz
+*.pkl
+*.pth
+*.pt
+*.ckpt
+*.tar
+*.zip
+
+# nnU-Net data folders, in case they are ever created inside the code tree
+nnUNet_raw/
+nnUNet_preprocessed/
+nnUNet_results/

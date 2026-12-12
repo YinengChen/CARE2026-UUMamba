@@ -1,0 +1,25 @@
+{
+  "labels": {
+    "LA": 1,
+    "LAA": 2,
+    "PV": 3
+  },
+  "LA": {
+    "min_component_volume_mm3": 100.0,
+    "num_keep": 1
+  },
+  "LAA": {
+    "min_component_volume_mm3": 20.0,
+    "num_keep": 1
+  },
+  "PV": {
+    "min_component_volume_mm3": 0.0, 
+    "max_components": 6,
+    "max_distance_mm": 20.0,
+    "distance_mode": "minimum"
+  },
+  "validation": {
+    "reject_unexpected_labels": true,
+    "require_all_structures": false
+  }
+}
