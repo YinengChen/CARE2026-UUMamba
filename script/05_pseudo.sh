@@ -45,14 +45,3 @@ echo "Project root: $PROJECT_ROOT"
 #    --pseudo_label_dir    "$PROJECT_ROOT/UU-Mamba/data/nnUNet_results/Dataset000_CARE/results/postprocessed/mask_candidates" \
 #    --qc_csv              "$PROJECT_ROOT/UU-Mamba/data/nnUNet_results/Dataset000_CARE/results/postprocessed/mask_candidates/pseudo_label_qc.csv"
 
-python $PROJECT_ROOT/UU-Mamba/pseudo/check_real_lables.py \
-    --label_dir   "$PROJECT_ROOT/UU-Mamba/train40/nnUNet_raw/Dataset000_CARE/labelsTs" \
-    --output_dir  "$PROJECT_ROOT/UU-Mamba/train40/nnUNet_results/Dataset000_CARE"
-
-##############################################################################
-
-# Experiment with new loss: filter pseudo labels based on QC results (train 40)
-#python $PROJECT_ROOT/UU-Mamba/pseudo/filter_pseudo_labels.py \
-#    --infered_label_dir   "$PROJECT_ROOT/UU-Mamba/train40/nnUNet_results/Dataset000_CARE/results_TopK/postprocessed/unlabeled" \
-#    --pseudo_label_dir    "$PROJECT_ROOT/UU-Mamba/train40/nnUNet_results/Dataset000_CARE/results_TopK/postprocessed/pseudo_labels_TopK" \
-#    --qc_csv             "$PROJECT_ROOT/UU-Mamba/train40/nnUNet_results/Dataset000_CARE/results_TopK/postprocessed/pseudo_labels_TopK/pseudo_label_qc.csv"
