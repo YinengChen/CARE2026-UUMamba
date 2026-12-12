@@ -44,79 +44,11 @@ print('nnUNet_results:', nnUNet_results)
 #echo $nnUNet_n_proc_DA_export
 # nnUNetv2_train 000 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA # all
 
-# Step 3: Train model (50 labels + 14 good pseudo-labels)
+# Step 3: Train model (50 labels + good pseudo-labels)
 #echo "Running nnUNetv2_train..."
 #echo $nnUNet_n_proc_DA
 #echo $nnUNet_n_proc_DA_export
 #nnUNetv2_train 001 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA -pretrained_weights $PROJECT_ROOT/UU-Mamba/data/nnUNet_results/Dataset000_CARE/nnUNetTrainerUMambaEnc_LA__nnUNetPlans__3d_fullres/fold_all/checkpoint_best.pth
 #####################################################################################################################
-
-
-# Step 4: Train model (40 labels + 5 good pseudo-labels + fine tuneing)
-#echo "Running nnUNetv2_train..."
-#echo $nnUNet_n_proc_DA
-#echo $nnUNet_n_proc_DA_export
-#nnUNetv2_train 002 3d_fullres all -tr nnUNetTrainerUMambaEnc -pretrained_weights $PROJECT_ROOT/UU-Mamba/train40/nnUNet_results/Dataset000_CARE/nnUNetTrainerUMambaEnc__nnUNetPlans__3d_fullres/fold_all/checkpoint_best.pth
-
-# EXPERIMENT: Train model (40 labels  + new loss function)
-#echo "Running nnUNetv2_train..."
-#echo $nnUNet_n_proc_DA
-#echo $nnUNet_n_proc_DA_export
-#nnUNetv2_train 000 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA
-
-# EXPERIMENT: Train model (40 labels  + new loss function + Pseudo labels)
-#echo "Running nnUNetv2_train..."
-#echo $nnUNet_n_proc_DA
-#echo $nnUNet_n_proc_DA_export
-#nnUNetv2_train 003 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA -pretrained_weights $PROJECT_ROOT/UU-Mamba/train40/nnUNet_results/Dataset000_CARE/nnUNetTrainerUMambaEnc_LA__nnUNetPlans__3d_fullres/fold_all/checkpoint_best.pth
-
-# EXPERIMENT C: Train model (40 labels  + new loss function + tau 25)
-#echo "Running nnUNetv2_train..."
-#nnUNetv2_train 000 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA_tau025
-
-
-# EXPERIMENT C: Train model (40 labels  + new loss function + Pseudo labels + tau = 0.25)
-#echo "Running nnUNetv2_train..."
-#nnUNetv2_train 003 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA -pretrained_weights $PROJECT_ROOT/UU-Mamba/train40/nnUNet_results/Dataset000_CARE/nnUNetTrainerUMambaEnc_LA__nnUNetPlans__3d_fullres/fold_all/checkpoint_best.pth
-
-
-# EXPERIMENT C: Train model (40 labels  + new loss function + tau 0.5 w 0.2)
-#echo "Running nnUNetv2_train..."
-#nnUNetv2_train 000 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA_w02
-# fine-tune
-#nnUNetv2_train 004 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA_w02 -pretrained_weights $PROJECT_ROOT/UU-Mamba/train40/nnUNet_results/Dataset000_CARE/nnUNetTrainerUMambaEnc_LA_w02__nnUNetPlans__3d_fullres/fold_all/checkpoint_best.pth
-
-# DC_and_topk_loss
-#echo "Running nnUNetv2_train..."
-#nnUNetv2_train 000 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA_w02
-# fine-tune
-#nnUNetv2_train 000 3d_fullres all -tr nnUNetTrainerUMambaEnc_TopK -pretrained_weights $PROJECT_ROOT/UU-Mamba/data/nnUNet_results/Dataset000_CARE/nnUNetTrainerUMambaEnc_LA__nnUNetPlans__3d_fullres/fold_all/checkpoint_best.pth
-
-
-# DC_and_topk_loss + pseudo labels
-#echo "Running nnUNetv2_train..."
-#nnUNetv2_train 000 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA_w02
-# fine-tune
-#nnUNetv2_train 005 3d_fullres all -tr nnUNetTrainerUMambaEnc_TopK -pretrained_weights $PROJECT_ROOT/UU-Mamba/train40/nnUNet_results/Dataset000_CARE/nnUNetTrainerUMambaEnc_TopK__nnUNetPlans__3d_fullres/fold_all/checkpoint_best.pth
-
-
-###########################################################################
-##    Scar task Step 1: LA cavity segmentation (MRI):                             ##
-###########################################################################
-nnUNetv2_train 010 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA
-
-###########################################################################
-##    Task 1: LA Scar segmentation (MRI):                             ##
-###########################################################################
-#nnUNetv2_train 010 3d_fullres all -tr nnUNetTrainerUMambaEnc
-
-
-# train on crop images
-#nnUNetv2_train 012 3d_fullres all -tr nnUNetTrainerUMambaEnc
-
-# train on crop images + LA Loss
-#echo "calculating base probabilities..."
-#python $PROJECT_ROOT/UU-Mamba/uumamba/nnunetv2/dataset_conversion/compute_base_probs.py \
-#    --label_dir "$PROJECT_ROOT/UU-Mamba/train40/nnUNet_raw/Dataset012_CARE_Task1_crop/labelsTr"
 
 #nnUNetv2_train 012 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA
