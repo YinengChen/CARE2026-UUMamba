@@ -50,7 +50,6 @@ UU-Mamba/visualize/     figures
 care-uumamba.yml        conda environment
 ```
 
-The repo also contains our code for Task 1 (LA scar, MRI) and Task 2 (LA cavity, MRI). Those tasks are not covered in the paper.
 
 ## Getting started
 
