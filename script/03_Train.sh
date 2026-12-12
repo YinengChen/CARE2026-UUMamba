@@ -49,6 +49,4 @@ print('nnUNet_results:', nnUNet_results)
 #echo $nnUNet_n_proc_DA
 #echo $nnUNet_n_proc_DA_export
 #nnUNetv2_train 001 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA -pretrained_weights $PROJECT_ROOT/UU-Mamba/data/nnUNet_results/Dataset000_CARE/nnUNetTrainerUMambaEnc_LA__nnUNetPlans__3d_fullres/fold_all/checkpoint_best.pth
-#####################################################################################################################
 
-#nnUNetv2_train 012 3d_fullres all -tr nnUNetTrainerUMambaEnc_LA
